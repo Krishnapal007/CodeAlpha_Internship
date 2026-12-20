@@ -1,52 +1,77 @@
 # 🚗 CodeAlpha_CarPricePrediction
 
-Used car ki **selling price** predict karne wala end-to-end Machine Learning project (CodeAlpha Data Science Internship), saath mein Streamlit web app.
+An end-to-end Machine Learning project that predicts the **selling price of used cars**, developed as part of the CodeAlpha Data Science Internship. The project also includes an interactive Streamlit web application.
 
-> **Note:** Placeholders `<...>` ko `python train_model.py` aur notebook ke **actual outputs** se bhariye. Koi number invent mat kijiye.
+> **Note:** Replace all `<...>` placeholders with actual outputs from `python train_model.py` and the notebook. Do not invent any performance numbers or results.
 
 ## Project Overview
-Car ki features (brand, year, kms driven, fuel, transmission, ownership, mileage, engine, power, seats) se uski selling price predict ki jaati hai. 4 regression models train karke compare kiye gaye aur best model ko Joblib se save karke Streamlit app mein use kiya gaya.
+
+This project predicts the selling price of used cars based on various features, including brand, manufacturing year, kilometers driven, fuel type, transmission, ownership history, mileage, engine capacity, maximum power, and seating capacity.
+
+Four regression models are trained and compared. The best-performing model is saved using Joblib and integrated into a Streamlit web application for interactive price predictions.
 
 ## Problem Statement
-Used car ki sahi price tay karna mushkil hota hai. Is project ka goal ek aisa model banana hai jo historical listings se seekhkar price ka estimate de.
+
+Determining the appropriate selling price of a used car can be challenging. The objective of this project is to develop a Machine Learning model that learns from historical car listings and estimates the selling price based on the vehicle's characteristics.
 
 ## Objectives
-- Data clean karna aur EDA se price ko affect karne wale factors samajhna
-- 4 regression models compare karna (Linear Regression, Decision Tree, Random Forest, Gradient Boosting)
-- MAE, MSE, RMSE aur R² se evaluate karna
-- Data leakage se bachte hue poori preprocessing pipeline ke saath model save karna
-- Ek web app banana jo actual trained pipeline use kare
+
+- Clean and preprocess the dataset and perform Exploratory Data Analysis (EDA).
+- Identify the factors that influence used car selling prices.
+- Train and compare four regression models: Linear Regression, Decision Tree, Random Forest, and Gradient Boosting.
+- Evaluate model performance using MAE, MSE, RMSE, and R² score.
+- Prevent data leakage by implementing a complete preprocessing pipeline.
+- Save the trained Machine Learning pipeline using Joblib.
+- Develop a Streamlit web application that uses the trained pipeline for price predictions.
 
 ## Dataset Description
-- **Dataset:** CarDekho used cars, `Car details v3.csv` (Kaggle: "Vehicle dataset from CARDEKHO")
-- **Source / License:** `<Kaggle Data Card dekhkar likhiye>`
-- **Rows / columns (raw):** `<check_data.py output se>`
-- **Target:** `selling_price` (INR)
 
-| Column | Meaning |
+- **Dataset:** CarDekho Used Cars, `Car details v3.csv` (Kaggle: "Vehicle dataset from CARDEKHO")
+- **Source / License:** `<Add details after checking the Kaggle dataset page>`
+- **Raw Rows / Columns:** `<Add values from check_data.py output>`
+- **Target Variable:** `selling_price` (INR)
+
+| Column | Description |
 |---|---|
-| name | Car ka naam (brand + model + variant) |
+| name | Car name, including brand, model, and variant |
 | year | Manufacturing year |
-| selling_price | Target (INR) |
-| km_driven | Kilometers driven |
+| selling_price | Target variable (INR) |
+| km_driven | Total kilometers driven |
 | fuel | Petrol / Diesel / CNG / LPG |
 | seller_type | Individual / Dealer / Trustmark Dealer |
 | transmission | Manual / Automatic |
-| owner | Ownership history |
-| mileage, engine, max_power | Text se numbers mein convert kiye gaye |
-| seats | Seats ki sankhya |
+| owner | Previous ownership history |
+| mileage | Fuel efficiency |
+| engine | Engine capacity |
+| max_power | Maximum engine power |
+| seats | Number of seats |
+
+The mileage, engine, and max_power columns are converted from text values into numerical values during preprocessing.
 
 ## Technologies Used
-Python, Pandas, NumPy, Matplotlib, Seaborn, Scikit-learn, Joblib, Streamlit
+
+- Python
+- Pandas
+- NumPy
+- Matplotlib
+- Seaborn
+- Scikit-learn
+- Joblib
+- Streamlit
 
 ## Project Structure
-```
+
+```text
 CodeAlpha_CarPricePrediction/
-├── dataset/car_data.csv
-├── notebooks/car_price_analysis.ipynb
-├── models/car_price_model.pkl     (python train_model.py se banta hai)
-├── images/visualizations/
-├── car_utils.py                   shared cleaning + pipeline code
+├── dataset/
+│   └── car_data.csv
+├── notebooks/
+│   └── car_price_analysis.ipynb
+├── models/
+│   └── car_price_model.pkl
+├── images/
+│   └── visualizations/
+├── car_utils.py
 ├── train_model.py
 ├── predict_example.py
 ├── app.py
@@ -54,77 +79,171 @@ CodeAlpha_CarPricePrediction/
 └── README.md
 ```
 
+**Note:** The trained model file `car_price_model.pkl` is generated by running `python train_model.py`.
+
 ## Data Preprocessing
-1. Column names/text clean, `mileage`/`engine`/`max_power` se numbers nikale
-2. Duplicate rows hataye (split se pehle)
-3. "Test Drive Car" owner rows hatayi
-4. Invalid/missing key values wali rows hatayi
-5. Extreme outliers hataye (`selling_price`, `km_driven` > Q3 + 3×IQR)
-6. Features: `brand` (name se), `car_age` = reference year − year
-7. Pipeline (sirf training data par fit): median/most-frequent imputation, StandardScaler, OneHotEncoder
-8. Target ka log liya (skewed prices), prediction par wapas rupees mein
 
-Cleaning report: `<train_model.py output se bharein>`
+The following preprocessing steps are performed:
 
-## Exploratory Data Analysis
-Brand, year, km driven, fuel, transmission, ownership, mileage, engine aur max power ka price ke saath relation, correlation heatmap. Charts: `images/visualizations/`.
+1. Clean column names and text values.
+2. Extract numerical values from mileage, engine, and max_power columns.
+3. Remove duplicate records before splitting the dataset.
+4. Remove records with the "Test Drive Car" ownership category.
+5. Handle missing and invalid values in important columns.
+6. Remove extreme outliers using the IQR method for selling_price and km_driven.
+7. Extract the car brand from the name column.
+8. Create a `car_age` feature using the reference year and manufacturing year.
+9. Apply a preprocessing pipeline using median and most-frequent imputation, StandardScaler, and OneHotEncoder.
+10. Apply a logarithmic transformation to the target variable to handle price skewness and convert predictions back to INR.
+
+All preprocessing transformations are fitted only on the training data to prevent data leakage.
+
+**Data Cleaning Report:** `<Add actual output from train_model.py>`
+
+## Exploratory Data Analysis (EDA)
+
+Exploratory Data Analysis is performed to understand the relationship between different vehicle features and selling prices.
+
+The analysis includes:
+
+- Car brand and selling price comparison.
+- Manufacturing year and selling price analysis.
+- Kilometers driven and price relationship.
+- Fuel type and transmission analysis.
+- Ownership history analysis.
+- Mileage, engine capacity, and maximum power analysis.
+- Correlation heatmap.
+
+Visualizations are stored in `images/visualizations/`.
 
 ## Machine Learning Algorithms
-| Model | Kyun |
-|---|---|
-| Linear Regression | Simple baseline |
-| Decision Tree | Non-linear relations, interpretable |
-| Random Forest | Kai trees ka average, overfitting kam |
-| Gradient Boosting | Trees ko sequentially improve karta hai, aksar tabular data par strong |
 
-Split: 80/20, `random_state=42`. Best model: test set par sabse kam RMSE.
+Four regression algorithms are implemented and compared.
+
+| Model | Purpose |
+|---|---|
+| Linear Regression | Establishes a simple baseline for price prediction. |
+| Decision Tree Regressor | Captures non-linear relationships between features. |
+| Random Forest Regressor | Combines multiple decision trees to improve prediction stability. |
+| Gradient Boosting Regressor | Sequentially improves predictions by learning from previous errors. |
+
+**Train-Test Split:** 80:20
+
+**Random State:** 42
+
+**Best Model Selection:** The model with the lowest test RMSE is selected as the best-performing model.
 
 ## Model Evaluation Results
-`train_model.py` ka comparison table yahan paste kijiye (test set, prices INR mein):
 
-| Model | MAE | RMSE | R² | CV R² |
-|---|---|---|---|---|
-| `<...>` | | | | |
+The models are evaluated using Mean Absolute Error (MAE), Mean Squared Error (MSE), Root Mean Squared Error (RMSE), and R² score.
 
-Best model: `<...>`
+Replace the following table with the actual results generated by `train_model.py`.
+
+| Model | MAE | MSE | RMSE | R² | CV R² |
+|---|---|---|---|---|---|
+| `<Model 1>` | `<...>` | `<...>` | `<...>` | `<...>` | `<...>` |
+| `<Model 2>` | `<...>` | `<...>` | `<...>` | `<...>` | `<...>` |
+| `<Model 3>` | `<...>` | `<...>` | `<...>` | `<...>` | `<...>` |
+| `<Model 4>` | `<...>` | `<...>` | `<...>` | `<...>` | `<...>` |
+
+**Best Performing Model:** `<Add actual model name>`
+
+### Model Comparison
 
 ![Model Comparison](images/visualizations/model_comparison.png)
+
+### Actual vs Predicted Prices
+
 ![Actual vs Predicted](images/visualizations/actual_vs_predicted.png)
 
-## Screenshots
-```
-![App](images/visualizations/app_screenshot.png)
-```
-(App chalakar screenshot save kijiye.)
+## Streamlit Web Application
 
-## How to Run
+The project includes an interactive Streamlit application that allows users to enter vehicle details and receive an estimated selling price.
+
+The application uses the saved Machine Learning pipeline, including its preprocessing steps, to generate predictions.
+
+### Application Screenshot
+
+![Streamlit Application](images/visualizations/app_screenshot.png)
+
+*Add an actual screenshot after running the application.*
+
+## How to Run the Project
+
+### 1. Clone the Repository
+
 ```bash
 git clone https://github.com/<YOUR_USERNAME>/CodeAlpha_CarPricePrediction.git
 cd CodeAlpha_CarPricePrediction
+```
+
+### 2. Create a Virtual Environment
+
+```bash
 python -m venv venv
-venv\Scripts\activate           # Windows
-# source venv/bin/activate      # Mac/Linux
+```
+
+### 3. Activate the Environment
+
+**Windows:**
+
+```powershell
+venv\Scripts\activate
+```
+
+**Mac/Linux:**
+
+```bash
+source venv/bin/activate
+```
+
+### 4. Install Dependencies
+
+```bash
 pip install -r requirements.txt
 ```
-1. `car_data.csv` ko `dataset/` mein rakhiye
-2. `python check_data.py`
-3. `python train_model.py` (model + charts banata hai)
-4. `streamlit run app.py`
 
-Model load karna:
-```python
-import joblib
-model = joblib.load("models/car_price_model.pkl")   # poori pipeline (preprocessing + model)
+### 5. Prepare the Dataset
+
+Place the `car_data.csv` file inside the `dataset/` directory.
+
+### 6. Check the Dataset
+
+```bash
+python check_data.py
 ```
 
+### 7. Train the Machine Learning Models
+
+```bash
+python train_model.py
+```
+
+This step trains and evaluates the models and generates the saved model and visualizations, as configured in the training script.
+
+### 8. Run the Streamlit Application
+
+```bash
+streamlit run app.py
+```
+
+The application will open in your default browser.
+
+## Loading the Saved Model
+
+The saved pipeline can be loaded using Joblib:
+
+```python
+import joblib
+
+model = joblib.load("models/car_price_model.pkl")
+```
+
+The saved object contains the preprocessing pipeline and trained model, allowing predictions on new input data.
+
 ## Limitations
-- Data ek platform ka hai aur prices time ke saath badalti hain
-- Car ki condition, accidents, location jaise features data mein nahi hain
-- `mileage` mein kmpl aur km/kg units mix ho sakte hain
-- Prediction ek estimate hai, final market price nahi
 
-## Conclusion
-`<Notebook/train_model.py ke results ke hisaab se 3-4 lines>`
-
-## Author
-`<Your Name>` | CodeAlpha Data Science Intern
+- The dataset is collected from a single platform, and used car prices may change over time.
+- Important factors such as vehicle condition, accident history, and location are not included.
+- Mileage values may contain different units, such as km/l and km/kg.
+- Predictions are estimates and may differ from actual market selling prices.
