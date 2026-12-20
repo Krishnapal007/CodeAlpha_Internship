@@ -1,0 +1,137 @@
+{
+  "best_model": "Linear Regression",
+  "test_metrics": {
+    "MAE": 0.7284736576079117,
+    "MSE": 1.3104387039478091,
+    "RMSE": 1.144743946892845,
+    "R2": 0.9491551091728728
+  },
+  "comparison": [
+    {
+      "Model": "Linear Regression",
+      "MAE": 0.7284736576079117,
+      "MSE": 1.3104387039478091,
+      "RMSE": 1.144743946892845,
+      "R2": 0.9491551091728728,
+      "CV R2 (train, 5-fold)": 0.794025789984292
+    },
+    {
+      "Model": "Gradient Boosting",
+      "MAE": 0.9160576060470931,
+      "MSE": 4.00833050182324,
+      "RMSE": 2.002081542251274,
+      "R2": 0.8444771768795656,
+      "CV R2 (train, 5-fold)": 0.8937544304236095
+    },
+    {
+      "Model": "Decision Tree",
+      "MAE": 1.1185000000000003,
+      "MSE": 5.455468333333331,
+      "RMSE": 2.335694400672599,
+      "R2": 0.7883283735564713,
+      "CV R2 (train, 5-fold)": 0.8756696032069676
+    },
+    {
+      "Model": "Random Forest",
+      "MAE": 1.2955027029097586,
+      "MSE": 9.24101840170622,
+      "RMSE": 3.0399043408808475,
+      "R2": 0.6414494090026978,
+      "CV R2 (train, 5-fold)": 0.887560014871448
+    }
+  ],
+  "reference_year": 2019,
+  "numeric_ranges": {
+    "car_age": {
+      "min": 2.0,
+      "max": 16.0,
+      "median": 5.0
+    },
+    "present_price": {
+      "min": 0.32,
+      "max": 92.6,
+      "median": 5.97
+    },
+    "driven_kms": {
+      "min": 500.0,
+      "max": 213000.0,
+      "median": 30753.0
+    }
+  },
+  "categories": {
+    "brand": [
+      "800",
+      "Activa",
+      "Bajaj",
+      "Hero",
+      "Honda",
+      "KTM",
+      "Royal",
+      "Suzuki",
+      "TVS",
+      "UM",
+      "Yamaha",
+      "alto",
+      "amaze",
+      "baleno",
+      "brio",
+      "ciaz",
+      "city",
+      "corolla",
+      "creta",
+      "dzire",
+      "elantra",
+      "eon",
+      "ertiga",
+      "etios",
+      "fortuner",
+      "grand",
+      "i10",
+      "i20",
+      "ignis",
+      "innova",
+      "jazz",
+      "land",
+      "omni",
+      "ritz",
+      "swift",
+      "sx4",
+      "verna",
+      "wagon",
+      "xcent"
+    ],
+    "fuel_type": [
+      "CNG",
+      "Diesel",
+      "Petrol"
+    ],
+    "selling_type": [
+      "Dealer",
+      "Individual"
+    ],
+    "transmission": [
+      "Automatic",
+      "Manual"
+    ],
+    "owner": [
+      "0",
+      "1"
+    ]
+  },
+  "price_range": {
+    "min": 0.1,
+    "max": 35.0
+  },
+  "n_train": 239,
+  "n_test": 60,
+  "random_state": 42,
+  "cleaning_report": {
+    "raw_rows": 301,
+    "duplicates_removed": 2,
+    "missing_rows_removed": 0,
+    "invalid_rows_removed": 0,
+    "reference_year": 2019,
+    "clean_rows": 299,
+    "missing_in_features": {}
+  }
+}

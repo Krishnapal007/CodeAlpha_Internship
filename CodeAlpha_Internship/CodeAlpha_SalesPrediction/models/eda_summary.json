@@ -1,0 +1,113 @@
+{
+  "sales_summary": {
+    "count": 200.0,
+    "mean": 14.022,
+    "std": 5.217,
+    "min": 1.6,
+    "25%": 10.375,
+    "50%": 12.9,
+    "75%": 17.4,
+    "max": 27.0
+  },
+  "sales_skewness": 0.408,
+  "spend_summary": {
+    "TV": {
+      "count": 200.0,
+      "mean": 147.042,
+      "std": 85.854,
+      "min": 0.7,
+      "25%": 74.375,
+      "50%": 149.75,
+      "75%": 218.825,
+      "max": 296.4
+    },
+    "Radio": {
+      "count": 200.0,
+      "mean": 23.264,
+      "std": 14.847,
+      "min": 0.0,
+      "25%": 9.975,
+      "50%": 22.9,
+      "75%": 36.525,
+      "max": 49.6
+    },
+    "Newspaper": {
+      "count": 200.0,
+      "mean": 30.554,
+      "std": 21.779,
+      "min": 0.3,
+      "25%": 12.75,
+      "50%": 25.75,
+      "75%": 45.1,
+      "max": 114.0
+    }
+  },
+  "correlation_with_sales": {
+    "TV": 0.7822,
+    "Radio": 0.5762,
+    "Newspaper": 0.2283
+  },
+  "feature_feature_correlation": {
+    "TV_Radio": 0.0548,
+    "TV_Newspaper": 0.0566,
+    "Radio_Newspaper": 0.3541
+  },
+  "avg_sales_by_spend_tier": {
+    "TV": {
+      "Low": 9.182,
+      "Medium": 14.498,
+      "High": 18.394
+    },
+    "Radio": {
+      "Low": 10.619,
+      "Medium": 14.063,
+      "High": 17.437
+    },
+    "Newspaper": {
+      "Low": 13.165,
+      "Medium": 12.695,
+      "High": 16.181
+    }
+  },
+  "feature_selection": [
+    {
+      "feature": "TV",
+      "correlation_with_sales": 0.782224,
+      "f_score": 312.144994,
+      "p_value": 0.0,
+      "mutual_information": 0.673436
+    },
+    {
+      "feature": "Radio",
+      "correlation_with_sales": 0.576223,
+      "f_score": 98.421588,
+      "p_value": 0.0,
+      "mutual_information": 0.469776
+    },
+    {
+      "feature": "Newspaper",
+      "correlation_with_sales": 0.228299,
+      "f_score": 10.887299,
+      "p_value": 0.001148,
+      "mutual_information": 0.0
+    }
+  ],
+  "cleaning_report": {
+    "rows_before": 200,
+    "missing_before": {
+      "TV": 0,
+      "Radio": 0,
+      "Newspaper": 0,
+      "Sales": 0
+    },
+    "duplicates_found": 0,
+    "negative_value_rows_removed": 0,
+    "outliers_flagged_not_removed": {
+      "TV": 0,
+      "Radio": 0,
+      "Newspaper": 2,
+      "Sales": 0
+    },
+    "rows_after": 200
+  }
+}

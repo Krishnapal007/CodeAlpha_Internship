@@ -1,0 +1,22 @@
+{
+  "insights": [
+    "Model-based importance ranking (permutation importance on test data): TV > Radio > Newspaper.",
+    "Per extra 1 thousand USD on one platform (others fixed), the linear model estimates the sales change as: Radio +0.189, TV +0.046, Newspaper -0.001 (thousand units).",
+    "TV: estimated effect +0.046 thousand units per +1 thousand USD; 95% interval +0.042 to +0.049 (does not include zero).",
+    "Radio: estimated effect +0.189 thousand units per +1 thousand USD; 95% interval +0.168 to +0.209 (does not include zero).",
+    "Newspaper: the 95% bootstrap interval (-0.012 to +0.012) includes zero, so once TV and Radio are accounted for, the data gives no reliable evidence that Newspaper spend raises sales.",
+    "Newspaper has a raw correlation of 0.23 with Sales, but it is also correlated with Radio (0.35). Raw correlation can therefore overstate Newspaper's own effect; use the model-based numbers above for budget decisions.",
+    "Using the Gradient Boosting model, a +10% budget on a single platform changes average predicted sales by: TV +0.399, Radio +0.351, Newspaper +0.004 (thousand units).",
+    "Per extra 1k USD, the model sees the highest average return on Radio (+0.167 thousand units), within the range of spend observed in the data.",
+    "TV and Radio appear to work together: adding a TV x Radio term raises linear-model cross-validated R2 from 0.883 to 0.963. Combined spending may pay off more than the sum of separate spends.",
+    "Best model by cross-validated RMSE: Gradient Boosting (test R2 0.983, test RMSE 0.726 thousand units). Linear Regression scored test R2 0.899.",
+    "Simulation (same average total budget of 201 thousand USD, spend kept inside observed ranges): the best split found was TV 145, Radio 48, Newspaper 8, with predicted sales 18.72 versus 14.50 for the average current mix (+4.23 thousand units). Treat this as a hypothesis to test with a small real-world experiment, not as a guaranteed gain."
+  ],
+  "limitations": [
+    "The dataset has no customer-segment column, so segment performance cannot be analysed.",
+    "Platforms are the three spend columns (TV, Radio, Newspaper); there is no other platform data.",
+    "Only 200 markets are available, so the test set has 40 rows and scores are somewhat noisy.",
+    "Results show association in observational data, not proven cause and effect.",
+    "Predictions are only reliable inside the spend ranges seen in the data."
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "linear_coefficients": {
+    "TV": {
+      "coefficient": 0.0457646454553976,
+      "ci_low": 0.04189264314838507,
+      "ci_high": 0.049496499883002726,
+      "ci_includes_zero": false
+    },
+    "Radio": {
+      "coefficient": 0.18853001691820445,
+      "ci_low": 0.1679854114628881,
+      "ci_high": 0.20928474930182253,
+      "ci_includes_zero": false
+    },
+    "Newspaper": {
+      "coefficient": -0.0010374930424763285,
+      "ci_low": -0.012181828017296795,
+      "ci_high": 0.012131144756998048,
+      "ci_includes_zero": true
+    },
+    "_intercept": 2.938889369459412
+  },
+  "permutation_importance": {
+    "TV": {
+      "mean": 1.3992898201094126,
+      "std": 0.2515796938006152
+    },
+    "Radio": {
+      "mean": 0.537458913321063,
+      "std": 0.09026699010578369
+    },
+    "Newspaper": {
+      "mean": 0.0011980693238700176,
+      "std": 0.00152759965372629
+    }
+  },
+  "scenario_plus_10_percent": {
+    "TV": {
+      "avg_extra_spend": 13.42505000000001,
+      "avg_sales_change": 0.3986400852654892,
+      "sales_change_per_1k_extra_spend": 0.029693750508600635
+    },
+    "Radio": {
+      "avg_extra_spend": 2.1023500000000017,
+      "avg_sales_change": 0.35131161749265694,
+      "sales_change_per_1k_extra_spend": 0.16710424881330732
+    },
+    "Newspaper": {
+      "avg_extra_spend": 2.9984000000000024,
+      "avg_sales_change": 0.003908175520221491,
+      "sales_change_per_1k_extra_spend": 0.001303420330916985
+    }
+  },
+  "budget_allocation_simulation": {
+    "total_budget": 200.8605,
+    "current_mix": {
+      "TV": 147.0425,
+      "Radio": 23.264000000000006,
+      "Newspaper": 30.553999999999995,
+      "predicted_sales": 14.497978987756209
+    },
+    "best": [
+      {
+        "TV": 144.62,
+        "Radio": 48.207,
+        "Newspaper": 8.034,
+        "predicted_sales": 18.724
+      },
+      {
+        "TV": 136.585,
+        "Radio": 48.207,
+        "Newspaper": 16.069,
+        "predicted_sales": 18.699
+      },
+      {
+        "TV": 148.637,
+        "Radio": 48.207,
+        "Newspaper": 4.017,
+        "predicted_sales": 18.69
+      },
+      {
+        "TV": 152.654,
+        "Radio": 44.189,
+        "Newspaper": 4.017,
+        "predicted_sales": 18.683
+      },
+      {
+        "TV": 140.602,
+        "Radio": 48.207,
+        "Newspaper": 12.052,
+        "predicted_sales": 18.601
+      }
+    ]
+  },
+  "synergy_check": {
+    "cv_r2_without_interaction": 0.882730398516032,
+    "cv_r2_with_tv_radio_interaction": 0.9634647312413265
+  }
+}
