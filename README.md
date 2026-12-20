@@ -25,13 +25,6 @@ The objective of this project is to explore unemployment data, identify meaningf
 - Create meaningful charts and visualizations.
 - Develop an interactive Streamlit dashboard.
 
-## Dataset Description
-
-- **Dataset:** Unemployment in India
-- **Source:** `<Add the actual dataset source and link>`
-- **Rows / Columns:** `<Add actual dataset dimensions>`
-- **Target Metric:** Unemployment Rate
-
 ### Dataset Features
 
 | Column | Description |
